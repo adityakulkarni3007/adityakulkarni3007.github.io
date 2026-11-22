@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aditya Kulkarni</title>
+  <meta name="description" content="Aditya Kulkarni — publications, awards and experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" id="navBrand"></a>
+      <div class="nav__links">
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+        <a href="#experience">Experience</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero__inner">
+      <div class="identity" id="identity"></div>
+      <figure class="surf">
+        <canvas class="surf__cv" id="heroSurf" role="img" aria-label="Flowing 3D surface made of thin lines that morphs between paraboloid shapes"></canvas>
+      </figure>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="section" id="publications">
+      <h2 class="section__title">Publications &amp; Presentations</h2>
+      <div class="filters" id="filters" role="tablist"></div>
+      <div id="pubList"></div>
+    </section>
+
+    <section class="section" id="awards">
+      <h2 class="section__title">Awards and Recognition</h2>
+      <div id="awardList"></div>
+    </section>
+
+    <section class="section" id="experience">
+      <h2 class="section__title">Work Experience</h2>
+      <div id="expList"></div>
+    </section>
+  </main>
+
+  <div class="footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
+
+

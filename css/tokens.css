@@ -1,0 +1,27 @@
+/* Design tokens — minimal B&W + light teal accent */
+:root {
+  --bg: #FFFFFF;
+  --bg-subtle: #F7F4F0;
+  --ink: #111111;
+  --ink-2: #444444;
+  --ink-muted: #737373;
+  --line: #E5E5E5;
+
+  /* Light teal accent */
+  --teal: #5CCBBE;          /* fills: bars, nodes, underlines */
+  --teal-soft: #E8F7F5;     /* tints: hover rows, chips, hero wash */
+  --accent: #5CCBBE;        /* decorative accent */
+  --accent-hover: #1E8C80;  /* text-safe darker teal: years, link hovers */
+
+  --font-serif: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Portrait shape: 50% = circle. Change to 10px for a softly rounded square. */
+  --portrait-radius: 50%;
+  --portrait-size: 130px;
+
+  --content-width: 820px;
+  --hero-width: 1080px;
+  --nav-height: 52px;
+}
