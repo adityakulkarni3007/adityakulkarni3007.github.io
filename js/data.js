@@ -26,6 +26,7 @@ window.SITE_DATA = {
       { label: "Email", url: "mailto:adityakullkarni@gmail.com" },
       { label: "GitHub", url: "https://github.com/adityakulkarni3007" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/aditya-kulkarni" },
+      { label: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=tJQ2uNwAAAAJ" },
       { label: "Download CV", url: "assets/Aditya_Resume_PhD_Apps.pdf" }
     ]
   },
@@ -43,35 +44,35 @@ window.SITE_DATA = {
       authors: "Aditya V. Kulkarni, John R. Zech and Paul Yi.",
       title: "Sharpness matters: Rethinking the impact of image resolution on X-Ray classification.",
       venue: "Scientific Reports, 2026.",
-      paper: "", code: "", poster: ""
+      paper: "https://doi.org/10.1038/s41598-026-49129-3", code: "https://github.com/YiLab-SJ/sharpness-matters", poster: ""
     },
     {
       type: "journal", year: "2026",
       authors: "Preetham Bachina, Aditya V. Kulkarni, Ammar Latheef, & Pual H. Yi.",
       title: "Detection of Artificial Intelligence-Generated “Deepfake” Chest Radiographs.",
       venue: "Radiology, Research Letter, 2026. [Accepted for publication]",
-      paper: "", code: "", poster: ""
+      paper: "", code: "https://github.com/YiLab-SJ/Real_vs_Synthetic_CXR_Detection", poster: ""
     },
     {
       type: "journal", year: "2026",
       authors: "Ammar Latheef*, Vidith Phillips*, Aditya V. Kulkarni, Changhyun Park, Pritam Mukherjee, & Pual H. Yi.",
       title: "Physician involvement and research quality in chest X-ray foundation models.",
       venue: "npj Digital Medicine, Brief Communication, 2026.",
-      paper: "", code: "", poster: ""
+      paper: "https://doi.org/10.1038/s41746-026-03205-0", code: "", poster: ""
     },
     {
       type: "journal", year: "2026",
       authors: "Vidith Phillips, Ammar Latheef, Suryadipto Sarkar, Aditya V. Kulkarni, Pritam Mukherjee, and Paul H. Yi.",
       title: "Increasing use of large language models for scholarly writing in radiology.",
       venue: "American Journal of Roentgenology, 2026.",
-      paper: "", code: "", poster: ""
+      paper: "https://doi.org/10.2214/AJR.25.34273", code: "", poster: ""
     },
     {
       type: "journal", year: "2025",
       authors: "Benjamin D. Killeen*, Bohua Wan*, Aditya V. Kulkarni, Nathan Drenkow, Michael Oberst, Paul H. Yi, and Mathias Unberath.",
       title: "Towards virtual clinical trials of radiology AI with conditional generative modeling.",
       venue: "arXiv preprint, 2025.",
-      paper: "", code: "", poster: ""
+      paper: "https://arxiv.org/abs/2502.09688", code: "", poster: ""
     },
 
     // ---------- Conference Publications ----------
@@ -80,21 +81,21 @@ window.SITE_DATA = {
       authors: "Aditya V. Kulkarni, Dharmam Savani, Ammar Ahmed Pallikonda Latheef, Pritam Mukherjee, Jacob M. Luber, and Paul Yi.",
       title: "Downstream effects of translation scale with language difficulty.",
       venue: "DATA-FM Workshop at ICLR, Poster Presentation, 2026.",
-      paper: "", code: "", poster: ""
+      paper: "https://openreview.net/forum?id=O8ARM1lflQ", code: "", poster: ""
     },
     {
       type: "conference", year: "2025",
       authors: "Aditya V. Kulkarni*, Roger D. Soberanis-Mukul*, Alex Pinsk, Brittany-Lee Smith, Ashlynn Cobb, Alex Pacl, Pranay Marlecha, Jaiprakash Gurav, Rashmi Sachan, Therese Canares, and Mathias Unberath.",
       title: "Evaluating strategic sampling of conditional diffusion model-based data augmentation.",
       venue: "In Medical Imaging with Deep Learning (MIDL) – Short Papers, Poster Presentation, 2025.",
-      paper: "", code: "", poster: ""
+      paper: "https://openreview.net/forum?id=bCoOmEAduj", code: "", poster: ""
     },
     {
       type: "conference", year: "2022",
       authors: "Aditya V. Kulkarni and C. S. Asha.",
       title: "Comparative study of deep learning approaches for classification of flares in images.",
       venue: "In Advances in Distributed Computing and Machine Learning, pages 283–293, Singapore, Oral Presentation, 2022. Springer Nature Singapore.",
-      paper: "", code: "", poster: ""
+      paper: "https://doi.org/10.1007/978-981-19-1018-0_24", code: "", poster: ""
     },
 
     // ---------- Scientific Abstracts and Presentations ----------
@@ -103,21 +104,21 @@ window.SITE_DATA = {
       authors: "Aditya V. Kulkarni, Khushang Zaveri, Dharmam Savani, Ammar Latheef, Pritam Mukherjee, Jeremias Sulam, and Paul Yi.",
       title: "Data hygiene at scale: A contrastive learning framework for auditing data provenance and overlap.",
       venue: "In Annual Meeting of the Society of Imaging Informatics in Medicine, Pittsburgh, PA, 2026. Oral Presentation",
-      paper: "", code: "", poster: ""
+      paper: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13638869/", code: "", poster: ""
     },
     {
       type: "abstract", year: "2025",
       authors: "Aditya V. Kulkarni and Paul Yi.",
       title: "Sharpness matters: Rethinking the impact of image resolution on medical image classification.",
       venue: "In Annual Meeting of the Society of Imaging Informatics in Medicine, Portland, OR, 2025. Oral Presentation.",
-      paper: "", code: "", poster: ""
+      paper: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443643/", code: "", poster: ""
     },
     {
       type: "abstract", year: "2025",
       authors: "Aditya V. Kulkarni, Dharmam Savani, and Paul Yi.",
       title: "Unclogging the CPU pipes: A persistent caching pipeline to speed up deep learning workflows in radiology.",
       venue: "In Conference on Artificial Intelligence in Medical Imaging, Irvine, CA, 2025. Poster Presentation.",
-      paper: "", code: "", poster: ""
+      paper: "https://siim.org/wp-content/uploads/2025/08/Unclogging-the-CPU-Pipes_Kulkarni.pdf", code: "", poster: ""
     }
   ],
 

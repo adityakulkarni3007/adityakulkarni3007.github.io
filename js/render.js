@@ -30,7 +30,7 @@
     D.profile.links.forEach((l) => {
       const a = el("a", "", l.label);
       a.href = l.url;
-      if (/^https?:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener"; }
+      if (/^https?:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
       contact.appendChild(a);
     });
     info.appendChild(contact);
@@ -75,13 +75,23 @@
       row.appendChild(el("div", "row__year", p.year));
       const body = el("div");
       body.appendChild(authorsNode(p.authors));
-      body.appendChild(el("p", "row__title", p.title));
+      const titleEl = el("p", "row__title");
+      if (p.paper) {
+        const a = el("a", "row__title-link", p.title);
+        a.href = p.paper;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        titleEl.appendChild(a);
+      } else {
+        titleEl.textContent = p.title;
+      }
+      body.appendChild(titleEl);
       body.appendChild(el("p", "row__venue", p.venue));
       const chips = el("div", "chips");
       [["paper", "Paper"], ["code", "Code"], ["poster", "Poster"]].forEach(([k, label]) => {
         if (!p[k]) return;
         const a = el("a", "chip", label);
-        a.href = p[k]; a.target = "_blank"; a.rel = "noopener";
+        a.href = p[k]; a.target = "_blank"; a.rel = "noopener noreferrer";
         chips.appendChild(a);
       });
       if (chips.children.length) body.appendChild(chips);

@@ -51,6 +51,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .row__authors { margin: 0; color: var(--ink-2); }
 .row__authors strong { color: var(--ink); font-weight: 600; }
 .row__title { margin: 2px 0; color: var(--ink); font-weight: 500; transition: color .2s; }
+.row__title-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color .2s, text-decoration-color .2s;
+}
+.row__title-link:hover,
+.row:hover .row__title-link {
+  color: var(--accent-hover);
+  text-decoration-color: var(--teal);
+}
 .row__venue { margin: 0; color: var(--ink-muted); font-size: 13px; }
 .chips { display: flex; gap: 8px; margin-top: 8px; }
 .chip { font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; background: var(--teal-soft); color: var(--ink-2); border: 1px solid var(--line); transition: color .15s, border-color .15s, transform .15s; }
