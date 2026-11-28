@@ -148,35 +148,53 @@
     });
   }
 
-  // Fun (photography intro + gallery)
+  // Fun (borderless diagonal overlapping photography mini-hero + Instagram link)
   if (D.fun) {
     if ($("funIntro") && D.fun.paragraphs) {
       D.fun.paragraphs.forEach((para) => $("funIntro").appendChild(el("p", "", para)));
     }
-    if ($("funGallery") && D.fun.gallery) {
-      D.fun.gallery.forEach((item) => {
-        const fig = el("figure", "gallery__item");
-        const frame = el("div", "gallery__frame");
-        const placeholder = () => {
-          frame.textContent = "";
-          frame.classList.add("is-placeholder");
-          frame.appendChild(el("span", "gallery__ph", item.caption || "Photo coming soon"));
-        };
-        if (item.src) {
-          const img = new Image();
-          img.loading = "lazy";
-          img.alt = item.alt || item.caption || "Photograph";
-          img.onload = () => { frame.textContent = ""; frame.classList.remove("is-placeholder"); frame.appendChild(img); };
-          img.onerror = placeholder;
-          placeholder();
-          img.src = item.src;
-        } else {
-          placeholder();
-        }
-        fig.appendChild(frame);
-        if (item.src && item.caption) fig.appendChild(el("figcaption", "gallery__cap", item.caption));
-        $("funGallery").appendChild(fig);
-      });
+    if ($("funGallery")) {
+      const host = $("funGallery");
+      if (D.fun.gallery && D.fun.gallery.length) {
+        const items = D.fun.gallery.slice(0, 3);
+        const stage = el("div", "photo-stage" + (items.length === 3 ? " photo-stage--3" : ""));
+        const posNames = items.length === 3 ? ["left", "mid", "right"] : ["left", "right"];
+        items.forEach((item, idx) => {
+          const pos = posNames[idx] || "right";
+          const layer = el("div", "photo-layer photo-layer--" + pos);
+          const fig = el("figure", "photo-slice photo-slice--" + pos);
+          const media = el("div", "photo-slice__media");
+          const placeholder = () => {
+            media.textContent = "";
+            fig.classList.add("is-placeholder");
+            media.appendChild(el("span", "photo-slice__ph", item.src ? "Add " + item.src : "Photo coming soon"));
+          };
+          if (item.src) {
+            const img = document.createElement("img");
+            img.alt = item.alt || item.location || "Photograph";
+            img.loading = "lazy";
+            img.onerror = placeholder;
+            img.src = item.src;
+            media.appendChild(img);
+          } else {
+            placeholder();
+          }
+          fig.appendChild(media);
+          layer.appendChild(fig);
+          stage.appendChild(layer);
+        });
+        host.appendChild(stage);
+      }
+      if (D.fun.instagram && D.fun.instagram.url) {
+        const more = el("div", "photo-hero__more");
+        const label = (D.fun.instagram.prompt ? D.fun.instagram.prompt + " — " : "") + (D.fun.instagram.handle || "Instagram") + " \u2197";
+        const a = el("a", "photo-hero__link", label);
+        a.href = D.fun.instagram.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        more.appendChild(a);
+        host.appendChild(more);
+      }
     }
   }
 

@@ -15,7 +15,7 @@
    HOW TO ADD A ROLE:    add { dates, location, title, company, summary: "" } to `experience`.
    HOW TO EDIT ABOUT ME: edit the paragraphs in `about`.
    HOW TO EDIT EDUCATION: modify items in `education`.
-   HOW TO EDIT FUN / GALLERY: edit `paragraphs` and set `src: "assets/gallery/..."` in `fun.gallery`.
+   HOW TO EDIT FUN / GALLERY: edit `paragraphs`, `fun.instagram`, and `src: "assets/gallery/..."` in `fun.gallery`.
 
    All text below is verbatim from Aditya_Resume_PhD_Apps.pdf (typos intentional).
    ===================================================================== */
@@ -199,15 +199,17 @@ window.SITE_DATA = {
 
   fun: {
     paragraphs: [
-      "Outside of research, I enjoy photography. [Placeholder — paragraph on photography interests, favorite subjects, and gear coming soon.]"
+      "Photography, especially wildlife photography, has been something I've been actively pursuing since the age of 10. Looking back at all my photos, my creativity and vision at different points in my life has bled out into my photos. I've had the privilege of being to many places, photographing many different types of animals and birds, in different terrains and weather conditions. Today, I actively go on treks, hikes and national park trips to find out what's next."
     ],
+    instagram: {
+      prompt: "To see more",
+      handle: "@adityakulkarniphotography",
+      url: "https://www.instagram.com/adityakulkarniphotography/"
+    },
     gallery: [
-      { src: "", caption: "Photo 1 — coming soon", alt: "Photography placeholder 1" },
-      { src: "", caption: "Photo 2 — coming soon", alt: "Photography placeholder 2" },
-      { src: "", caption: "Photo 3 — coming soon", alt: "Photography placeholder 3" },
-      { src: "", caption: "Photo 4 — coming soon", alt: "Photography placeholder 4" },
-      { src: "", caption: "Photo 5 — coming soon", alt: "Photography placeholder 5" },
-      { src: "", caption: "Photo 6 — coming soon", alt: "Photography placeholder 6" }
+      { src: "assets/gallery/photo-1.jpg", alt: "Indian leopard resting in grass" },
+      { src: "assets/gallery/photo-2.jpg", alt: "Black-headed ibis and wading bird by the water" },
+      { src: "assets/gallery/photo-3.jpg", alt: "Gray langur mother and infant in golden light" }
     ]
   },
 
