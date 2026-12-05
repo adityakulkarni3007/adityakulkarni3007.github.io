@@ -25,7 +25,10 @@
 
     const info = el("div");
     info.appendChild(el("h1", "identity__name", D.profile.name));
-    info.appendChild(el("p", "identity__title", D.profile.title));
+    const details = el("div", "identity__details");
+    details.appendChild(el("p", "identity__title", D.profile.title));
+    if (D.profile.focus) details.appendChild(el("p", "identity__focus", D.profile.focus));
+    info.appendChild(details);
     const contact = el("div", "contact");
     D.profile.links.forEach((l) => {
       const a = el("a", "", l.label);
@@ -112,27 +115,45 @@
   D.awards.forEach((a) => {
     const row = el("article", "row row--award");
     row.appendChild(el("div", "row__year", a.year));
-    row.appendChild(el("p", "row__text", a.text));
+    const text = el("p", "row__text");
+    const start = a.url && a.linkText ? a.text.indexOf(a.linkText) : -1;
+    if (start >= 0) {
+      const link = el("a", "row__title-link", a.linkText);
+      link.href = a.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      text.append(a.text.slice(0, start), link, a.text.slice(start + a.linkText.length));
+    } else {
+      text.textContent = a.text;
+    }
+    row.appendChild(text);
     $("awardList").appendChild(row);
   });
 
   // Experience
-  D.experience.forEach((x) => {
-    const row = el("article", "row row--exp");
-    const left = el("div", "row__dates", x.dates);
-    left.appendChild(el("span", "row__loc", x.location));
-    const right = el("div");
-    right.appendChild(el("h3", "row__role", x.title));
-    right.appendChild(el("p", "row__company", x.company));
-    if (x.summary) right.appendChild(el("p", "row__summary", x.summary));
+  const experience = $("expList");
+  let previous, roles;
+  for (const x of D.experience) {
+    if (x.company !== previous?.company || x.location !== previous?.location) {
+      const employer = el("li", "experience__employer");
+      employer.appendChild(el("h3", "experience__company", x.company));
+      employer.appendChild(el("p", "experience__location", x.location));
+      roles = el("ol", "experience__roles");
+      roles.setAttribute("role", "list");
+      employer.appendChild(roles);
+      experience.appendChild(employer);
+    }
+    previous = x;
+    const role = el("li", "experience__role");
+    role.append(el("p", "row__dates experience__dates", x.dates), el("h4", "row__role", x.title));
+    if (x.summary) role.appendChild(el("p", "row__summary", x.summary));
     if (x.bullets && x.bullets.length) {
       const ul = el("ul", "bullets");
       x.bullets.forEach((b) => ul.appendChild(el("li", "", b)));
-      right.appendChild(ul);
+      role.appendChild(ul);
     }
-    row.append(left, right);
-    $("expList").appendChild(row);
-  });
+    roles.appendChild(role);
+  }
 
   // Education
   if (D.education && $("eduList")) {
@@ -148,15 +169,30 @@
     });
   }
 
-  // Fun (borderless diagonal overlapping photography mini-hero + Instagram link)
+  // Fun (staggered postcard gallery and Instagram link)
   if (D.fun) {
     if ($("funIntro") && D.fun.paragraphs) {
       D.fun.paragraphs.forEach((para) => $("funIntro").appendChild(el("p", "", para)));
     }
     if ($("funGallery")) {
       const host = $("funGallery");
-      if (D.fun.gallery && D.fun.gallery.length) {
-        const items = D.fun.gallery.slice(0, 3);
+      const photos = (D.fun.gallery || []).slice(0, 9);
+      const viewer = $("photoViewer");
+      const canEnlarge = typeof viewer?.showModal === "function";
+      const fullPhoto = viewer?.querySelector("img");
+      let previewLink;
+      if (canEnlarge) {
+        viewer.querySelector("button").addEventListener("click", () => viewer.close());
+        viewer.addEventListener("click", (event) => {
+          if (event.target === viewer) viewer.close();
+        });
+        viewer.addEventListener("close", () => {
+          fullPhoto.removeAttribute("src");
+          previewLink?.focus();
+        });
+      }
+      for (let start = 0; start < photos.length; start += 3) {
+        const items = photos.slice(start, start + 3);
         const stage = el("div", "photo-stage" + (items.length === 3 ? " photo-stage--3" : ""));
         const posNames = items.length === 3 ? ["left", "mid", "right"] : ["left", "right"];
         items.forEach((item, idx) => {
@@ -164,6 +200,7 @@
           const layer = el("div", "photo-layer photo-layer--" + pos);
           const fig = el("figure", "photo-slice photo-slice--" + pos);
           const media = el("div", "photo-slice__media");
+          if (item.ratio) media.style.aspectRatio = item.ratio;
           const placeholder = () => {
             media.textContent = "";
             fig.classList.add("is-placeholder");
@@ -172,10 +209,26 @@
           if (item.src) {
             const img = document.createElement("img");
             img.alt = item.alt || item.location || "Photograph";
+            if (item.position) img.style.objectPosition = item.position;
             img.loading = "lazy";
             img.onerror = placeholder;
             img.src = item.src;
-            media.appendChild(img);
+            const preview = el("a", "photo-slice__preview");
+            preview.href = item.src;
+            preview.setAttribute("aria-label", "Enlarge photo: " + img.alt);
+            if (canEnlarge) {
+              preview.setAttribute("aria-haspopup", "dialog");
+              preview.addEventListener("click", (event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                previewLink = preview;
+                fullPhoto.alt = img.alt;
+                fullPhoto.src = img.src;
+                viewer.showModal();
+              });
+            }
+            preview.appendChild(img);
+            media.appendChild(preview);
           } else {
             placeholder();
           }

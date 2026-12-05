@@ -16,6 +16,7 @@
    HOW TO EDIT ABOUT ME: edit the paragraphs in `about`.
    HOW TO EDIT EDUCATION: modify items in `education`.
    HOW TO EDIT FUN / GALLERY: edit `paragraphs`, `fun.instagram`, and `src: "assets/gallery/..."` in `fun.gallery`.
+   Optional gallery fields: `ratio: "3 / 2"` sets the photo window shape, and `position: "65% center"` shifts the crop.
 
    All text below is verbatim from Aditya_Resume_PhD_Apps.pdf (typos intentional).
    ===================================================================== */
@@ -23,8 +24,9 @@
 window.SITE_DATA = {
   profile: {
     name: "Aditya Kulkarni",
-    title: "Staff Research Engineer — St. Jude Children’s Research Hospital",
+    title: "Staff Software Engineer (ML Research), St. Jude Children’s Research Hospital",
     photo: "assets/profile.jpg",
+    focus: "Trustworthy and reliable AI",
     links: [
       { label: "Email", url: "mailto:adityakullkarni@gmail.com" },
       { label: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=tJQ2uNwAAAAJ" },
@@ -34,10 +36,8 @@ window.SITE_DATA = {
   },
 
   about: [
-    "Hi! I'm Aditya Kulkarni, a machine learning researcher at St. Jude Children's Research Hospital. I received my MSE in Robotics from Johns Hopkins University.",
-    "My research interests lie at the intersection of machine learning, computer vision, and healthcare. I currently work on medical imaging, with a focus on the reliability, privacy, and practical utility of generative and foundation models.",
-    "I'm broadly interested in understanding how ML models behave, evaluating their limitations, and developing methods that make them more robust and useful in real-world settings. I've previously worked on synthetic data augmentation, medical image generation, and computer vision for gait analysis.",
-    "I'm always happy to connect with people working on interesting problems in machine learning and healthcare!"
+    "I'm a Staff Research Engineer at St. Jude Children's Research Hospital. I'm interested in understanding how machine learning models behave, particularly under distribution shift and when labeled data is limited. I'm also interested in reliable evaluation, especially when expert annotations are expensive or tasks are difficult to verify.",
+    "My current research focuses on the privacy and practical utility of generative models, as well as adapting foundation models to new domains with limited labeled data. Previously, I worked on computer vision for gait analysis at CurveAssure and explored synthetic data augmentation and virtual clinical trials for medical imaging during graduate school.",
   ],
 
   publicationTypes: [
@@ -134,11 +134,15 @@ window.SITE_DATA = {
   awards: [
     {
       year: "2025",
-      text: "Recipient of the Helen and Paul Chang Foundation New Investigator Travel Award awarded by the Society of Imaging Informatics in Medicine, 2025."
+      text: "Recipient of the Helen and Paul Chang Foundation New Investigator Travel Award awarded by the Society of Imaging Informatics in Medicine, 2025.",
+      linkText: "Helen and Paul Chang Foundation New Investigator Travel Award",
+      url: "https://siim.org/award/the-helen-and-paul-chang-foundation-new-investigator-travel-awards/"
     },
     {
       year: "2026",
-      text: "Data hygiene at scale: A contrastive learning framework for auditing data provenance and overlap. In Annual Meeting of the Society of Imaging Informatics in Medicine, Pittsburgh, PA, 2026. Oral Presentation, Best Scientific Paper, Honorable Mention."
+      text: "Data hygiene at scale: A contrastive learning framework for auditing data provenance and overlap. In Annual Meeting of the Society of Imaging Informatics in Medicine, Pittsburgh, PA, 2026. Oral Presentation, Best Scientific Paper, Honorable Mention.",
+      linkText: "Best Scientific Paper",
+      url: "https://siim.org/award/best-scientific-paper-award/"
     },
     {
       year: "2025",
@@ -149,12 +153,12 @@ window.SITE_DATA = {
   experience: [
     {
       dates: "Dec 2026 – Present", location: "Memphis, TN",
-      title: "Staff Research Engineer", company: "St. Jude Children’s Research Hospital",
+      title: "Staff Software Engineer (ML Research)", company: "St. Jude Children’s Research Hospital",
       summary: ""
     },
     {
       dates: "Nov 2024 – Dec 2026", location: "Memphis, TN",
-      title: "Software Developer 2", company: "St. Jude Children’s Research Hospital",
+      title: "Software Developer 2 (ML Research)", company: "St. Jude Children’s Research Hospital",
       summary: ""
     },
     {
@@ -199,7 +203,7 @@ window.SITE_DATA = {
 
   fun: {
     paragraphs: [
-      "Photography, especially wildlife photography, has been something I've been actively pursuing since the age of 10. Looking back at all my photos, my creativity and vision at different points in my life has bled out into my photos. I've had the privilege of being to many places, photographing many different types of animals and birds, in different terrains and weather conditions. Today, I actively go on treks, hikes and national park trips to find out what's next."
+      "When I’m not working, I’m usually somewhere outdoors, preferably surrounded by wildlife and often with a camera in hand."
     ],
     instagram: {
       prompt: "To see more",
@@ -207,26 +211,19 @@ window.SITE_DATA = {
       url: "https://www.instagram.com/adityakulkarniphotography/"
     },
     gallery: [
-      { src: "assets/gallery/photo-1.jpg", alt: "Indian leopard resting in grass" },
-      { src: "assets/gallery/photo-2.jpg", alt: "Black-headed ibis and wading bird by the water" },
-      { src: "assets/gallery/photo-3.jpg", alt: "Gray langur mother and infant in golden light" }
+      { src: "assets/gallery/fish-eagle.jpg", alt: "Milky Way above a silhouetted treeline", ratio: "1 / 1" },
+      // { src: "assets/gallery/itchy-monkey.jpg", alt: "Funny monkey", ratio: "5 / 4" },
+      { src: "assets/gallery/leopard-head-on.jpg", alt: "head-on leopard", ratio: "1/1"},
+      { src: "assets/gallery/photo-1.jpg", alt: "Indian leopard resting in grass", ratio: "1 / 1" },
+      { src: "assets/gallery/backlit-chittal.jpeg", alt: "Black-headed ibis and wading bird by the water", ratio: "5/4" },
+      { src: "assets/gallery/beach-bird.jpg", alt: "Shorebird foraging in shallow water", ratio: "5 / 4" },
+      { src: "assets/gallery/ISBD_Flight_1.jpg", alt: "Indian Spot Billed Duck in flight", ratio: "5 / 4" },
+      // { src: "assets/gallery/satpura-fantasy.jpg", alt: "Deer crossing a path in a misty forest", ratio: "16 / 9" },
+      { src: "assets/gallery/pelican-swoop.jpg", alt: "Pelican spreading its wings above dark water", ratio: "3 / 2" },
+      { src: "assets/gallery/starry-pano.jpg", alt: "Fish eagle with wings spread over its catch", ratio: "16 / 9" },
+      { src: "assets/gallery/slc-bison.jpg", alt: "Bison silhouetted on a ridge at dusk", ratio: "3 / 2" },
+      // { src: "assets/gallery/photo-3.jpg", alt: "Gray langur mother and infant in golden light" },
+      // { src: "assets/gallery/ISBD_Flight_1.jpg", alt: "Indian Spot Billed Duck in flight" }
     ]
-  },
-
-  /* ---------------------------------------------------------------------
-     HERO GRAPH EQUATIONS — NOT from the resume PDF (decorative, safe to edit).
-     Each entry is one equation "written" over the animated graph surface.
-       id   : which surface shape to morph into (must exist in SURFACES in js/hero.js)
-       text : the equation as shown
-       ref  : short tag for the paper/topic it relates to
-     These are the standard equations behind each paper's method/topic; replace `text`
-     with the exact equation from the paper if you prefer.
-     --------------------------------------------------------------------- */
-  heroEquations: [
-    { id: "gauss", text: "H(f) = exp( −2π²σ²‖f‖² )", ref: "Sharpness matters" },
-    { id: "logistic", text: "p(y=1 | x) = 1 / ( 1 + e^−(wᵀx + b) )", ref: "Deepfake Chest Radiographs" },
-    { id: "nce", text: "ℒ = −log [ e^(s⁺/τ) / ( e^(s⁺/τ) + Σ e^(s⁻/τ) ) ]", ref: "Data hygiene at scale" },
-    { id: "diffusion", text: "q(xₜ | x₀) = 𝒩( √ᾱₜ x₀, (1 − ᾱₜ) I )", ref: "Conditional diffusion augmentation" },
-    { id: "amdahl", text: "S = 1 / ( (1 − p) + p / s )", ref: "Unclogging the CPU pipes" }
-  ]
+  }
 };

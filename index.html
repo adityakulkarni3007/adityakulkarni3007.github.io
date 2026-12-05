@@ -31,7 +31,7 @@
     <div class="hero__inner">
       <div class="identity" id="identity"></div>
       <figure class="surf">
-        <canvas class="surf__cv" id="heroSurf" role="img" aria-label="Flowing 3D surface made of thin lines that morphs between paraboloid shapes"></canvas>
+        <canvas class="surf__cv" id="heroSurf" role="img" aria-label="A drifting point cloud behind a delicate web of moving points and links"></canvas>
       </figure>
     </div>
   </header>
@@ -56,7 +56,7 @@
 
     <section class="section" id="experience">
       <h2 class="section__title">Work Experience</h2>
-      <div id="expList"></div>
+      <ol class="experience" id="expList" role="list"></ol>
     </section>
 
     <section class="section" id="education">
@@ -72,6 +72,10 @@
   </main>
 
   <div class="footer"></div>
+  <dialog class="photo-viewer" id="photoViewer" aria-label="Enlarged photograph">
+    <button class="photo-viewer__close" type="button" aria-label="Close photo" autofocus>×</button>
+    <img alt="">
+  </dialog>
   <script src="js/data.js"></script>
   <script src="js/render.js"></script>
   <script src="js/hero.js"></script>
