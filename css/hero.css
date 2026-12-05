@@ -1,6 +1,7 @@
-/* Hero — split layout with profile details and an animated data cloud and network. */
-.hero { position: relative; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--teal-soft) 0%, #fff 90%); }
+/* Hero — split layout with profile details and a full-hero 3D anatomical graph animation. */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--teal-soft) 0%, #fff 90%); }
 .hero__inner {
+  position: relative; z-index: 1;
   max-width: var(--hero-width); margin: 0 auto; padding: 64px 24px 56px;
   display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center;
 }
@@ -28,16 +29,14 @@
 .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .portrait__mono { font-family: var(--font-serif); font-size: 36px; color: var(--ink-2); letter-spacing: .04em; }
 
-/* Surface panel */
-.surf { margin: 0; display: flex; flex-direction: column; align-items: center; }
-.surf__cv { display: block; width: 100%; aspect-ratio: 1.2 / 1; }
+/* Full-hero canvas background & right-column chest anchor slot */
+.hero__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.surf-slot { width: 100%; aspect-ratio: 1.2 / 1; pointer-events: none; }
 
 @media (max-width: 760px) {
   .hero__inner { grid-template-columns: 1fr; gap: 0; padding-top: 36px; padding-bottom: 36px; }
-  .identity, .surf { grid-area: 1 / 1; }
-  .identity { position: relative; z-index: 1; }
-  .surf { position: relative; align-self: stretch; pointer-events: none; }
-  .surf__cv { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; opacity: .65; }
+  .hero__canvas { opacity: .65; }
+  .surf-slot { display: none; }
   .portrait { --portrait-size: 110px; }
 }
 
@@ -50,13 +49,13 @@
 .identity__name { animation: rise .9s cubic-bezier(.2,.7,.2,1) .25s both; }
 .identity__details { animation: rise .8s cubic-bezier(.2,.7,.2,1) .4s both; }
 .contact { animation: rise .8s cubic-bezier(.2,.7,.2,1) .55s both; }
-.surf { animation: fade 1.6s ease .5s both; }
+.hero__canvas { animation: fade 1.6s ease .5s both; }
 @media (prefers-reduced-motion: reduce) {
-  .nav, .portrait, .identity__name, .identity__details, .contact, .surf { animation: none; }
+  .nav, .portrait, .identity__name, .identity__details, .contact, .hero__canvas { animation: none; }
 }
 @media print {
   .hero { background: none; border: 0; }
-  .surf { display: none !important; }
+  .hero__canvas { display: none !important; }
   .hero__inner { display: block; padding: 0 0 12px; }
   .contact a { border: 0; padding: 0 12px 0 0; }
 }
