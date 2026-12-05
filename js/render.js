@@ -33,7 +33,7 @@
     D.profile.links.forEach((l) => {
       const a = el("a", "", l.label);
       a.href = l.url;
-      if (/^https?:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      if (l.newTab || /^https?:/.test(l.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
       contact.appendChild(a);
     });
     info.appendChild(contact);

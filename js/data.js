@@ -31,7 +31,7 @@ window.SITE_DATA = {
       { label: "Email", url: "mailto:adityakullkarni@gmail.com" },
       { label: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=tJQ2uNwAAAAJ" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/aditya-kulkarni-/" },
-      { label: "Download CV", url: "assets/Aditya_Resume_PhD_Apps.pdf" }
+      { label: "Download CV", url: "assets/Aditya_CV.pdf", newTab: true }
     ]
   },
 
