@@ -37,7 +37,7 @@ window.SITE_DATA = {
 
   about: [
     "I'm a Staff Research Engineer at St. Jude Children's Research Hospital. I'm interested in understanding how machine learning models behave, particularly under distribution shift and when labeled data is limited. I'm also interested in reliable evaluation, especially when expert annotations are expensive or tasks are difficult to verify.",
-    "My current research focuses on the privacy and practical utility of generative models, as well as adapting foundation models to new domains with limited labeled data. Previously, I worked on computer vision for gait analysis at CurveAssure and explored synthetic data augmentation and virtual clinical trials for medical imaging during graduate school.",
+    "My current research focuses on the privacy and practical utility of generative models, as well as adapting foundation models to new domains with limited labeled data. Previously, I worked on computer vision for gait analysis at CurveAssure and explored synthetic data augmentation and virtual clinical trials for medical imaging as a master's student at Johns Hopkins.",
   ],
 
   publicationTypes: [
