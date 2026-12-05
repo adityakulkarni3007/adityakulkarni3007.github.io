@@ -204,6 +204,7 @@
 
   resize();
   window.addEventListener("resize", resize);
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
   motion.addEventListener("change", updateMotion);
   updateMotion();
   if ("IntersectionObserver" in window) {

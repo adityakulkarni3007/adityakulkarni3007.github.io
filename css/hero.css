@@ -33,7 +33,11 @@
 .surf__cv { display: block; width: 100%; aspect-ratio: 1.2 / 1; }
 
 @media (max-width: 760px) {
-  .hero__inner { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+  .hero__inner { grid-template-columns: 1fr; gap: 0; padding-top: 36px; padding-bottom: 36px; }
+  .identity, .surf { grid-area: 1 / 1; }
+  .identity { position: relative; z-index: 1; }
+  .surf { position: relative; align-self: stretch; pointer-events: none; }
+  .surf__cv { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; opacity: .65; }
   .portrait { --portrait-size: 110px; }
 }
 
