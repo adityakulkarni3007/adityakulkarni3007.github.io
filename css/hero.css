@@ -10,7 +10,7 @@
   font-size: clamp(38px, 5.4vw, 54px); letter-spacing: -.02em;
 }
 .identity__title { margin: 0; color: var(--ink-2); font-size: 13.5px; }
-.identity__focus { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; }
+.identity__focus { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; font-weight: 500; }
 .contact { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; margin-top: 4px; }
 .contact a {
   padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); background: rgba(255,255,255,.85);

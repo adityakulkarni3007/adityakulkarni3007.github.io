@@ -26,7 +26,7 @@ window.SITE_DATA = {
     name: "Aditya Kulkarni",
     title: "Staff Software Engineer (ML Research), St. Jude Children’s Research Hospital",
     photo: "assets/profile.jpg",
-    focus: "Trustworthy and reliable AI",
+    focus: "Trustworthy and Reliable AI",
     links: [
       { label: "Email", url: "mailto:adityakullkarni@gmail.com" },
       { label: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=tJQ2uNwAAAAJ" },
