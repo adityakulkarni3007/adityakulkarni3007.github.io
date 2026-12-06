@@ -163,7 +163,7 @@ window.SITE_DATA = {
     },
     {
       dates: "June 2024 – Nov 2024", location: "Baltimore, MD",
-      title: "Computer Vision/Machine Learning Engineer", company: "CureveAssure Inc.",
+      title: "Computer Vision/Machine Learning Engineer", company: "CurveAssure Inc.",
       summary: ""
     },
     {
