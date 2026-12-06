@@ -1,4 +1,4 @@
-/* A shifting data cloud behind a web of drifting points and proximity links. */
+/* A sketched workstation projects shifted data and the network that follows it. */
 (function () {
   "use strict";
 
@@ -6,12 +6,17 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+  const art = canvas.parentElement.querySelector("img");
+  let displayWidth, displayHeight, panelScale, panelLeft, panelTop;
 
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = window.matchMedia("(max-width: 760px)");
   const SLOW_DRIFT = 10;
   const FAST_DRIFT = 5;
   const FOLLOW_DELAY = 2.5;
   const FOLLOW_TIME = 0.45; // easing after the delay
+  const INITIALIZATION_START = 0.65, LEARNING_START = 1.15, LEARNING_END = 3.45;
+  const INITIAL_CENTER_X = 0.34, INITIAL_CENTER_Y = 0.52;
   const CLOUD_COUNT = 640;
   const COUNT = 150;
   const LINK = 70;
@@ -45,6 +50,14 @@
     const time = elapsed * 1000 * 0.6;
     for (const node of nodes) {
       node.age += dt;
+      if (node.training) {
+        const { fromX, fromY, toX, toY, delay } = node.training;
+        const amount = ease((elapsed - LEARNING_START - delay) / (LEARNING_END - LEARNING_START - delay));
+        node.x = fromX + (toX - fromX) * amount;
+        node.y = fromY + (toY - fromY) * amount;
+        if (amount === 1) node.training = undefined;
+        continue;
+      }
       // Stagger replacements so the flow cannot collect points into lasting bands.
       if (node.age >= node.life) resetNode(node, 0);
       const angle = 1.4 * Math.sin(node.x * width * 0.004 + time * 0.0004)
@@ -76,11 +89,50 @@
     return cycle < leg ? shift : 1 - shift;
   }
 
+  function ease(progress) {
+    const t = Math.max(0, Math.min(1, progress));
+    return t * t * (3 - 2 * t);
+  }
+
+  function initialWeight(a, b) {
+    let seed = Math.imul(a + 1, 374761393) ^ Math.imul(b + 1, 668265263);
+    seed = Math.imul(seed ^ (seed >>> 13), 1274126177);
+    return ((seed ^ (seed >>> 16)) >>> 0) / 4294967296;
+  }
+
   function draw(seconds, dt = 0) {
-    ctx.clearRect(0, 0, width, height);
-    const shift = cloudShift(seconds);
-    const centerX = 0.34 + 0.32 * shift;
-    const centerY = 0.52 - 0.06 * shift;
+    ctx.clearRect(0, 0, displayWidth, displayHeight);
+    const learning = !motion.matches && seconds < LEARNING_END;
+    const initialization = learning ? ease((seconds - INITIALIZATION_START) / (LEARNING_START - INITIALIZATION_START)) : 0;
+    const progress = (seconds - LEARNING_START) / (LEARNING_END - LEARNING_START);
+    const shift = cloudShift(motion.matches ? seconds : seconds - LEARNING_END);
+    const centerX = INITIAL_CENTER_X + 0.32 * shift;
+    const centerY = INITIAL_CENTER_Y - 0.06 * shift;
+    const narrow = mobile.matches;
+    const artWidth = displayWidth * (narrow ? .48 : .38);
+    const artX = displayWidth * .035, artY = displayHeight * (narrow ? .62 : .64);
+    if (art.naturalWidth) ctx.drawImage(art, artX, artY, artWidth, artWidth*art.naturalHeight/art.naturalWidth);
+    const originX=artX+artWidth*.868, originY=artY+artWidth*.269;
+    const glowX=panelLeft+centerX*width*panelScale, glowY=panelTop+centerY*height*panelScale;
+    const beam=ctx.createLinearGradient(originX,originY,glowX,glowY);
+    beam.addColorStop(0,"rgba(48,201,173,.17)");
+    beam.addColorStop(1,"rgba(48,201,173,0)");
+    ctx.fillStyle=beam;
+    ctx.beginPath();ctx.moveTo(originX-5,originY);
+    ctx.lineTo(glowX-47*panelScale,glowY+16);
+    ctx.lineTo(glowX+47*panelScale,glowY+16);
+    ctx.lineTo(originX+5,originY);ctx.fill();
+    const radius=132*panelScale;
+    const halo=ctx.createRadialGradient(glowX,glowY,0,glowX,glowY,radius);
+    halo.addColorStop(0,"rgba(95,209,185,.12)");
+    halo.addColorStop(1,"rgba(95,209,185,0)");
+    ctx.fillStyle=halo;ctx.fillRect(glowX-radius,glowY-radius,2*radius,2*radius);
+    ctx.fillStyle="rgba(19,132,111,.57)";
+    ctx.beginPath();ctx.arc(originX,originY,1.4,0,2*Math.PI);ctx.fill();
+    ctx.save();
+    ctx.translate(panelLeft,panelTop);
+    ctx.scale(panelScale,panelScale);
+
 
     let sumX = 0, sumY = 0;
     ctx.fillStyle = cloudColor;
@@ -116,12 +168,20 @@
     const renderFollowX = motion.matches ? targetX : followX;
     const renderFollowY = motion.matches ? targetY : followY;
     for (const node of nodes) {
-      let x = (node.x + 0.7 * (renderFollowX - 0.5) + 1) % 1;
-      let y = (node.y + 0.7 * (renderFollowY - 0.5) + 1) % 1;
+      const staticTarget = motion.matches ? node.training : undefined;
+      let x = ((staticTarget?.toX ?? node.x) + 0.7 * (renderFollowX - 0.5) + 1) % 1;
+      let y = ((staticTarget?.toY ?? node.y) + 0.7 * (renderFollowY - 0.5) + 1) % 1;
       const offsetX = renderFollowX - x, offsetY = renderFollowY - y;
       node.affinity = Math.max(0, 1 - Math.hypot(offsetX, offsetY) / 0.36);
       x += 0.26 * node.affinity * offsetX;
       y += 0.26 * node.affinity * offsetY;
+      // Connections near the initial data cloud strengthen first.
+      node.learned = 1;
+      if (learning) {
+        const distance = Math.hypot((x - targetX) / 0.24, (y - targetY) / 0.31);
+        const delay = 0.46 * Math.min(1, distance);
+        node.learned = ease((progress - delay) / (1 - delay));
+      }
       const dx = 2 * x - 1, dy = 2 * y - 1;
       const edge = Math.max(0, 1 - Math.pow(dx * dx + dy * dy, 1.6));
       node.px = x * width;
@@ -133,17 +193,32 @@
     ctx.lineCap = "round";
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
-      if (a.opacity <= 0) continue;
+      if (a.opacity <= 0 || (a.learned <= 0 && initialization === 0)) continue;
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j];
-        if (b.opacity <= 0) continue;
+        if (b.opacity <= 0 || (b.learned <= 0 && initialization === 0)) continue;
         const dx = a.px - b.px, dy = a.py - b.py;
         const distance = dx * dx + dy * dy;
         const affinity = Math.min(a.affinity, b.affinity);
         const reach = LINK * (1 + 0.2 * affinity);
         const linkSquared = reach * reach;
-        if (distance >= linkSquared) continue;
-        ctx.globalAlpha = (0.20 + 0.10 * affinity) * (1 - distance / linkSquared) * Math.min(a.opacity, b.opacity);
+        if (distance >= linkSquared * (learning ? 2.25 : 1)) continue;
+        const weight = Math.min(a.learned, b.learned);
+        const learnedStrength = (0.21 + 0.17 * affinity) * Math.max(0, 1 - distance / linkSquared);
+        let strength = learnedStrength * weight;
+        if (learning && weight < 1) {
+          const seed = initialWeight(i, j);
+          const initialReach = reach * (1.12 + 0.37 * seed);
+          const seedStrength = seed > 0.70 ? 0.35 * Math.sqrt((seed - 0.70) / 0.30) : 0.018 * seed;
+          // A few arbitrary long links disappear as the weights settle around the data.
+          strength += seedStrength * Math.max(0, 1 - distance / (initialReach * initialReach)) * initialization * (1 - weight);
+          ctx.lineWidth = 0.55 * weight + (0.31 + 0.60 * seed) * (1 - weight);
+        } else if (learning) {
+          ctx.lineWidth = 0.55;
+        }
+        const opacity = strength * Math.min(a.opacity, b.opacity);
+        if (opacity <= 0 || (learning && opacity < 0.003)) continue;
+        ctx.globalAlpha = opacity;
         ctx.beginPath();
         ctx.moveTo(a.px, a.py);
         ctx.lineTo(b.px, b.py);
@@ -152,29 +227,53 @@
     }
     ctx.fillStyle = networkColor;
     for (const node of nodes) {
-      if (node.opacity > 0) dot(node.px, node.py, node.radius, (0.50 + 0.17 * node.affinity) * node.opacity);
+      const presence = Math.max(node.learned, initialization * 0.56);
+      if (node.opacity > 0 && presence > 0) {
+        dot(node.px, node.py, node.radius * 1.12, (0.53 + 0.18 * node.affinity) * node.opacity * presence);
+      }
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    cloudScale = window.innerWidth > 760 ? 1.1 : 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    displayWidth = canvas.clientWidth;
+    displayHeight = canvas.clientHeight;
+    if (!displayWidth || !displayHeight) return;
+    width=520;
+    height=433;
+    const narrow=mobile.matches;
+    panelScale=Math.min(displayWidth*(narrow?.94:.78)/width,displayHeight*.84/height);
+    panelLeft=(displayWidth-width*panelScale)*(narrow?.61:.88);
+    panelTop=displayHeight*.015;
+    cloudScale = 1.1;
     const count = width && height ? Math.max(40, Math.round(COUNT * width * height / (520 * 433))) : 0;
     if (nodes.length > count) nodes.length = count;
     while (nodes.length < count) {
       const node = { radius: 0.75 + Math.random() * 0.95 };
       resetNode(node, FADE);
+      if (nodes.length % 3 !== 0 && elapsed < LEARNING_START) {
+        const sample = cloud[nodes.length * 37 % cloud.length];
+        // Seed a loose fit to the data and leave some nodes outside it for context.
+        // Targets are in model space, before the display offsets the network toward the cloud.
+        const x = INITIAL_CENTER_X + sample.x * 0.22 - 0.7 * (INITIAL_CENTER_X - 0.5);
+        const y = INITIAL_CENTER_Y + sample.y * 0.28 - 0.7 * (INITIAL_CENTER_Y - 0.5);
+        node.training = {
+          fromX: node.x, fromY: node.y,
+          toX: node.x + 0.83 * (x - node.x),
+          toY: node.y + 0.83 * (y - node.y),
+          delay: 0.46 * Math.min(1, Math.hypot(x - node.x, y - node.y))
+        };
+      }
       nodes.push(node);
     }
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    canvas.width = Math.round(displayWidth * dpr);
+    canvas.height = Math.round(displayHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const styles = getComputedStyle(canvas);
     cloudColor = styles.getPropertyValue("--teal").trim();
-    networkColor = styles.getPropertyValue("--accent-hover").trim();
+    networkColor = styles.getPropertyValue("--hero-network-ink").trim();
     draw(motion.matches ? 12 : elapsed);
   }
 
@@ -191,21 +290,23 @@
   }
 
   function updateMotion() {
-    if (motion.matches || !visible) {
+    if (motion.matches || !visible || document.hidden || !displayWidth || !displayHeight) {
       cancelAnimationFrame(raf);
       raf = undefined;
       previousFrame = undefined;
-      if (motion.matches) draw(12);
+      if (motion.matches && displayWidth && displayHeight) draw(12);
     } else if (raf === undefined) {
       draw(elapsed);
       raf = requestAnimationFrame(frame);
     }
   }
 
+  art.addEventListener("load",()=>{if(displayWidth)draw(motion.matches ? 12 : elapsed);});
   resize();
   window.addEventListener("resize", resize);
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
   motion.addEventListener("change", updateMotion);
+  document.addEventListener("visibilitychange", updateMotion);
   updateMotion();
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {

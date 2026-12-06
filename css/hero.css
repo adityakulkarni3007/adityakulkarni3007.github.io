@@ -1,8 +1,8 @@
-/* Hero — split layout with profile details and an animated data cloud and network. */
+/* Hero — profile details and a workstation projecting a shifting data cloud. */
 .hero { position: relative; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--teal-soft) 0%, #fff 90%); }
 .hero__inner {
   max-width: var(--hero-width); margin: 0 auto; padding: 64px 24px 56px;
-  display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; align-items: center;
 }
 .identity { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .identity__name {
@@ -29,16 +29,21 @@
 .portrait__mono { font-family: var(--font-serif); font-size: 36px; color: var(--ink-2); letter-spacing: .04em; }
 
 /* Surface panel */
-.surf { margin: 0; display: flex; flex-direction: column; align-items: center; }
-.surf__cv { display: block; width: 100%; aspect-ratio: 1.2 / 1; }
+.surf { margin: 0; min-width: 0; }
+.surf__cv { --hero-network-ink: #11645e; display: block; width: 100%; aspect-ratio: 720 / 420; }
 
 @media (max-width: 760px) {
-  .hero__inner { grid-template-columns: 1fr; gap: 0; padding-top: 36px; padding-bottom: 36px; }
-  .identity, .surf { grid-area: 1 / 1; }
-  .identity { position: relative; z-index: 1; }
-  .surf { position: relative; align-self: stretch; pointer-events: none; }
-  .surf__cv { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; opacity: .65; }
-  .portrait { --portrait-size: 110px; }
+  .hero__inner {
+    grid-template-columns: auto minmax(0, 1fr); gap: 14px 12px;
+    padding-top: 30px; padding-bottom: 32px;
+  }
+  .identity { display: contents; }
+  .portrait { --portrait-size: 110px; grid-area: 1 / 1; }
+  .surf { grid-area: 1 / 2; justify-self: end; width: min(100%, 340px); }
+  .surf__cv { aspect-ratio: 420 / 265; }
+  .identity__name { grid-area: 2 / 1 / 2 / -1; }
+  .identity__details { grid-area: 3 / 1 / 3 / -1; }
+  .contact { grid-area: 4 / 1 / 4 / -1; }
 }
 
 /* ---- Opening animation ---- */
